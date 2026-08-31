@@ -1,0 +1,9 @@
+@"
+node_modules/
+.env
+*.log
+npm-debug.log*
+.DS_Store
+dist/
+coverage/
+"@ | Out-File -FilePath .gitignore -Encoding utf8

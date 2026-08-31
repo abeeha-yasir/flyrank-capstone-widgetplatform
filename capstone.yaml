@@ -1,0 +1,49 @@
+name: flyrank-capstone-widgetplatform
+run: docker compose up -d && npm install && npm run migrate && npm run seed && npm start
+seed: npm run seed
+test: npm test
+base_url: http://localhost:3000
+
+endpoints:
+  - method: GET
+    path: /healthz
+    auth: none
+  - method: POST
+    path: /api/auth/register
+    auth: none
+  - method: POST
+    path: /api/auth/login
+    auth: none
+  - method: GET
+    path: /api/widgets
+    auth: bearer
+  - method: POST
+    path: /api/widgets
+    auth: bearer
+  - method: GET
+    path: /api/widgets/:id
+    auth: bearer
+  - method: PATCH
+    path: /api/widgets/:id
+    auth: bearer
+  - method: DELETE
+    path: /api/widgets/:id
+    auth: bearer
+  - method: GET
+    path: /widgets/:id/config
+    auth: none
+    notes: public, Cache-Control max-age=60
+  - method: GET
+    path: /widget.js
+    auth: none
+    notes: public, Cache-Control max-age=31536000 immutable
+  - method: POST
+    path: /api/submissions
+    auth: none
+    notes: public, CORS origin "*", rate limited, honeypot-checked
+  - method: GET
+    path: /api/dashboard/submissions
+    auth: bearer
+  - method: GET
+    path: /api/dashboard/stats
+    auth: bearer
